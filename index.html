@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for You ✨</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --accent-color: #ff5e7e;
+            --text-color: #f0f6fc;
+            --subtext: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: radial-gradient(circle at 50% 20%, #1a233a 0%, var(--bg-color) 70%);
+            padding: 20px;
+        }
+
+        .container {
+            padding: 35px 25px;
+            background: rgba(19, 27, 46, 0.8);
+            border: 1px solid #1f2d4a;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .poem {
+            color: #cbd5e1;
+            font-style: italic;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border-top: 3px solid var(--accent-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #0b0f19;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #1f2d4a;
+            min-width: 80px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: var(--subtext);
+            margin-top: 5px;
+            text-transform: uppercase;
+            font-weight: normal;
+        }
+
+        .ready-btn {
+            display: none; /* Hidden until timer hits 0 */
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 94, 126, 0.3);
+        }
+
+        .ready-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 94, 126, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Marathi Poem at the front -->
+        <div class="poem" id="poemBox">
+            प्रत्येक सेकंद, प्रत्येक क्षण,<br>
+            फक्त तुझाच विचार करतंय माझं मन...<br>
+            थोडं थांब, थोडी वाट बघ,<br>
+            कारण आज दडलंय एक सुंदर जग.<br>
+            वेळ संपताच उघडेल एक नवं पान,<br>
+            ज्यात आहे फक्त तुझ्यासाठी एक खास भेट, माझी जान! ❤️
+        </div>
+
+        <!-- Surprise Text -->
+        <div class="highlight" id="headline">Surprise for you my love 🎁</div>
+
+        <!-- Timer -->
+        <div class="timer" id="timer">
+            <div class="time-box">
+                <span id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div style="padding-top: 10px; color: var(--subtext);">:</div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div style="padding-top: 10px; color: var(--subtext);">:</div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+
+        <!-- This button appears when the countdown ends -->
+        <a href="MAIN_SURPRISE_URL_HERE.html" class="ready-btn" id="readyBtn">Unlock My Surprise ✨</a>
+    </div>
+
+    <script>
+        // Set target time for 10:30 PM today
+        const targetTime = new Date();
+        targetTime.setHours(22, 30, 0, 0);
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetTime.getTime() - now;
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance > 0) {
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+            } else {
+                // When countdown finishes
+                clearInterval(countdown);
+                document.getElementById("timer").style.display = "none";
+                document.getElementById("poemBox").style.display = "none";
+                document.getElementById("headline").innerText = "It's Time! 🎉";
+                document.getElementById("readyBtn").style.display = "inline-block";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
